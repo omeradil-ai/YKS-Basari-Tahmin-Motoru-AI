@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Başarı Tahmin Motoru</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --text: #c9d1d9;
+            --blue: #58a6ff;
+            --green: #2ea44f;
+            --border: #30363d;
+        }
+        body {
+            font-family: -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+            width: 320px;
+        }
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            color: #fff;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            background: var(--green);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(88,166,255,0.1);
+            border: 1px solid var(--blue);
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AI Başarı Tahmin Motoru</h2>
+    <p style="font-size: 12px; color: #8b949e;">
+        Lineer Regresyon modeli simülasyonu.
+    </p>
+    
+    <label style="font-size: 14px; display:block; margin-bottom:5px;">
+        Günlük Çalışma Saati:
+    </label>
+    <input type="number" id="hours" min="0" max="15" placeholder="Örn: 5">
+
+    <button onclick="runAI()">Modeli Tetikle</button>
+
+    <div class="result" id="resBox">
+        <span style="font-size: 13px;">Tahmini Başarı Oranı:</span>
+        <div id="resVal" style="font-size: 22px; font-weight: bold; color: var(--blue);">%0.0</div>
+    </div>
+</div>
+
+<script>
+    function runAI() {
+        const hrs = parseFloat(document.getElementById('hours').value);
+        if (isNaN(hrs) || hrs < 0) {
+            alert("Geçerli bir saat girin.");
+            return;
+        }
+        // Model veri simülasyonu hesaplaması
+        const data = [[2, 40], [4, 60], [6, 80]];
+        let sumW = 0;
+        data.forEach(p => { sumW += p[1] / p[0]; });
+        const w = sumW / data.length;
+        
+        let prediction = hrs * w;
+        if (prediction > 100) prediction = 100;
+
+        document.getElementById('resVal').innerText = `%${prediction.toFixed(1)}`;
+        document.getElementById('resBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
